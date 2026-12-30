@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishane MOHAMED — Portfolio BUT GEII</title>
+  <meta name="description" content="Portfolio professionnel de Rishane MOHAMED, étudiant en 2ème année de BUT GEII à l'IUT de Cergy-Pontoise (Neuville-sur-Oise). Recherche de stage technique de 10 semaines dès le 05/04/2027." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0B0B0C',
+            surface: '#111113',
+            card: '#141417',
+            borderSubtle: '#26262B',
+            textMain: '#F2F0EC',
+            textMuted: '#9A9893',
+            accent: '#C83E3B',
+            accentSoft: 'rgba(200, 62, 59, 0.14)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0B0C;
+      color: #F2F0EC;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A30;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C83E3B;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s ease-out forwards;
+    }
+
+    .project-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .project-card:hover {
+      border-color: #45454E;
+      background-color: #17171B;
+    }
+  </style>
+</head>
+<body class="bg-bg text-textMain selection:bg-accent selection:text-white">
+
+  <!-- NAVIGATION FIXE -->
+  <header class="sticky top-0 z-40 border-b border-borderSubtle bg-bg/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#accueil" class="flex items-center gap-3">
+        <span class="h-2 w-2 bg-accent"></span>
+        <span class="font-mono text-xs tracking-[0.16em] text-textMain">
+          Rishane <span class="uppercase">MOHAMED</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-textMuted md:flex" aria-label="Navigation principale">
+        <a href="#accueil" class="transition hover:text-textMain">01 · Accueil</a>
+        <a href="#competences" class="transition hover:text-textMain">02 · Compétences</a>
+        <a href="#preuves" class="transition hover:text-textMain">03 · Bilan</a>
+        <a href="#projets" class="transition hover:text-textMain">04 · Projets</a>
+        <a href="#parcours" class="transition hover:text-textMain">05 · Parcours</a>
+        <a href="#contact" class="border border-borderSubtle px-3 py-1.5 text-textMain transition hover:border-accent hover:text-accent">
+          Contact ↗
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center border border-borderSubtle p-2 text-textMuted transition hover:border-textMain hover:text-textMain md:hidden" aria-label="Ouvrir le menu">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-borderSubtle bg-surface md:hidden">
+      <div class="flex flex-col divide-y divide-borderSubtle px-4 font-mono text-xs uppercase tracking-[0.14em]">
+        <a href="#accueil" class="mobile-link py-3 text-textMuted hover:text-textMain">01 · Accueil</a>
+        <a href="#competences" class="mobile-link py-3 text-textMuted hover:text-textMain">02 · Compétences</a>
+        <a href="#preuves" class="mobile-link py-3 text-textMuted hover:text-textMain">03 · Bilan personnel</a>
+        <a href="#projets" class="mobile-link py-3 text-textMuted hover:text-textMain">04 · Projets</a>
+        <a href="#parcours" class="mobile-link py-3 text-textMuted hover:text-textMain">05 · Parcours</a>
+        <a href="#contact" class="mobile-link py-3 text-accent">Contact ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION ACCUEIL -->
+    <section id="accueil" class="border-b border-borderSubtle">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="grid items-end gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-textMuted">
+              <span class="mr-2 inline-block h-1.5 w-1.5 bg-accent align-middle"></span>
+              Stage technique · 10 semaines dès le 05/04/2027
+            </p>
+
+            <h1 class="mt-5 font-serif text-5xl font-medium tracking-tight text-textMain sm:text-6xl lg:text-7xl">
+              Rishane <span class="uppercase">MOHAMED</span>.
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-textMain/90 sm:text-lg">
+              Étudiant en 2<sup>ème</sup> année de BUT GEII (parcours AII) · Automatisme, informatique embarquée, électronique et réseaux industriels.
+            </p>
+
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-textMuted">
+              Je recherche un stage technique de 10 semaines à partir du 05/04/2027 — IUT de Cergy-Pontoise, site de Neuville-sur-Oise.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#projets" class="inline-flex items-center gap-2 border border-textMain bg-textMain px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-bg transition hover:bg-transparent hover:text-textMain">
+                Travaux sélectionnés ↗
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 border border-borderSubtle px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-textMuted transition hover:border-textMain hover:text-textMain">
+                Me contacter
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="border border-borderSubtle bg-surface p-6">
+              <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-textMuted">Repères</p>
+              <dl class="mt-4 divide-y divide-borderSubtle text-sm">
+                <div class="py-3">
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-textMuted">Établissement</dt>
+                  <dd class="mt-1 text-textMain">IUT de Cergy-Pontoise · Neuville (95)</dd>
+                </div>
+                <div class="py-3">
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-textMuted">Localisation</dt>
+                  <dd class="mt-1 text-textMain">Mantes-la-Jolie (78200)</dd>
+                </div>
+                <div class="py-3">
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-textMuted">E-mail</dt>
+                  <dd class="mt-1 font-mono text-xs">
+                    <a href="mailto:rishane.m@gmail.com" class="transition hover:text-accent">rishane.m@gmail.com</a>
+                  </dd>
+                </div>
+                <div class="pt-3">
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-textMuted">Téléphone</dt>
+                  <dd class="mt-1 font-mono text-xs">
+                    <a href="tel:0609541356" class="transition hover:text-accent">06 09 54 13 56</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION COMPÉTENCES -->
+    <section id="competences" class="border-b border-borderSubtle py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-3 border-b border-borderSubtle pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-textMuted">02 · Domaines techniques</p>
+            <h2 class="mt-2 font-serif text-3xl font-medium text-textMain sm:text-4xl">Compétences.</h2>
+          </div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-textMuted">
+            Concevoir · Vérifier · Maintenir · Intégrer (AII)
+          </p>
+        </div>
+
+        <div class="mt-8 grid divide-y divide-borderSubtle border border-borderSubtle bg-surface md:grid-cols-2 md:divide-x md:divide-y-0">
+          <article class="p-6 sm:p-8">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">01 / Automatisme</p>
+            <h3 class="mt-2 font-serif text-2xl text-textMain">Automatisme industriel</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMuted">
+              Automates WAGO / Codesys, langages Ladder, FBD et ST, modélisation GRAFCET &amp; GEMMA, analyse fonctionnelle.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">WAGO</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Codesys</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Ladder / FBD / ST</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">GRAFCET &amp; GEMMA</span>
+            </div>
+          </article>
+
+          <article class="p-6 sm:p-8">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">02 / Embarqué</p>
+            <h3 class="mt-2 font-serif text-2xl text-textMain">Informatique industrielle</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMuted">
+              Langage C (embarqué sur STM32F446RE), Arduino (C/C++), Python, protocoles UART / I2C / Modbus TCP.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">STM32F446RE</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Langage C / C++</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Arduino / Python</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">UART / I2C / Modbus TCP</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid divide-y divide-borderSubtle border-x border-b border-borderSubtle bg-surface md:grid-cols-2 md:divide-x md:divide-y-0">
+          <article class="p-6 sm:p-8">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">03 / Matériel</p>
+            <h3 class="mt-2 font-serif text-2xl text-textMain">Électronique &amp; Énergie</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMuted">
+              Schémas &amp; routage (Proteus, WinRelais, typon, 3D), montages à AOP, soudure, commande moteur (PWM, DRV8835), simulation LTSpice.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Proteus &amp; WinRelais</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">AOP &amp; Soudure</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">PWM / DRV8835</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">LTSpice</span>
+            </div>
+          </article>
+
+          <article class="p-6 sm:p-8">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">04 / Instrumentation</p>
+            <h3 class="mt-2 font-serif text-2xl text-textMain">Réseaux industriels &amp; Mesures</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMuted">
+              Liaisons série RS232C / RS485 (2 et 4 fils, résistances 120 Ω), RealTerm, oscilloscope, multimètre, générateur de fonctions.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">RS232C / RS485</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">RealTerm</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Oscilloscope</span>
+              <span class="border border-borderSubtle px-2.5 py-1 font-mono text-[11px] text-textMuted">Multimètre &amp; GBF</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 border border-borderSubtle bg-surface px-5 py-3.5">
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-textMuted">Outils :</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">Codesys</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">Proteus</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">Tinkercad</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">Eclipse</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">LTSpice</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">WinRelais</span>
+          <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMain">RealTerm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO DE COMPÉTENCES -->
+    <section id="preuves" class="border-b border-borderSubtle py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-textMuted">03 · Référentiel BUT2 · Parcours AII</p>
+        <h2 class="mt-2 font-serif text-3xl font-medium text-textMain sm:text-4xl">Ce que mes projets m’ont appris.</h2>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-textMuted">
+          Cette partie met mes réalisations en lien avec le référentiel de compétences du BUT GEII (CY IUT Cergy-Pontoise, parcours AII).
+          Les niveaux indiqués à droite de chaque compétence sont les <strong class="font-medium text-textMain">niveaux visés en BUT2</strong> (différents de mon évaluation qualitative ci-dessous) :
+          les apprentissages critiques (AC) sont nécessaires mais pas suffisants — je dois les relier aux composantes essentielles.
+        </p>
+
+        <div class="mt-8 grid gap-5 lg:grid-cols-2">
+          <article class="border border-borderSubtle bg-surface p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
+              <h3 class="font-serif text-2xl text-textMain">Concevoir</h3>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">BUT2 · Niveau 2</span>
+            </div>
+            <p class="mt-3 text-sm text-textMuted">Concevoir un système en fiabilisant les solutions proposées.</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMain/90">Composantes essentielles : approche globale (nouvelles solutions, stratégie, besoin client), documents contractuels techniques, communication adaptée.</p>
+            <p class="mt-2.5 font-mono text-[11px] text-textMuted">AC : proposer des solutions liées à l’analyse fonctionnelle ; dérisquer les solutions retenues.</p>
+            <p class="mt-2.5 text-xs text-textMuted"><strong class="text-textMain">Preuves :</strong> détecteur de luminosité (SAE S2), magasin vertical automatisé, carte interface pour multimètre, robot Zumo, ascenseur, bibliothèque C.</p>
+          </article>
+
+          <article class="border border-borderSubtle bg-surface p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
+              <h3 class="font-serif text-2xl text-textMain">Vérifier</h3>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">BUT2 · Niveau 2</span>
+            </div>
+            <p class="mt-3 text-sm text-textMuted">Mettre en place un protocole de tests pour valider le fonctionnement d’un système.</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMain/90">Composantes essentielles : spécificités matérielles, plan de tests et analyse quantitative/corrective, normes/réglementation/socio-économique.</p>
+            <p class="mt-2.5 font-mono text-[11px] text-textMuted">AC : identifier les tests et mesures ; certifier le fonctionnement d’un nouvel équipement.</p>
+            <p class="mt-2.5 text-xs text-textMuted"><strong class="text-textMain">Preuves :</strong> détecteur de luminosité (SAE S2), carte capteur de température (SAE S2), carte multimètre, feux tricolores WAGO, RS232C/RS485, acquisition STM32, bibliothèque C.</p>
+          </article>
+
+          <article class="border border-borderSubtle bg-surface p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
+              <h3 class="font-serif text-2xl text-textMain">Maintenir</h3>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">BUT2 · Niveau 1</span>
+            </div>
+            <p class="mt-3 text-sm text-textMuted">Intervenir sur un système pour effectuer une opération de maintenance.</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMain/90">Composantes essentielles : maintenance corrective, préventive et améliorative ; communication proactive ; numérique.</p>
+            <p class="mt-2.5 font-mono text-[11px] text-textMuted">AC : entretien/contrôle selon procédure ; opération de maintenance ; diagnostiquer ; identifier la cause racine.</p>
+            <p class="mt-2.5 text-xs text-textMuted"><strong class="text-textMain">Preuves :</strong> mise à niveau magasin vertical, carte capteur de température (reprise soudure R1), contrôles et diagnostic sur liaisons série RS232C/RS485.</p>
+          </article>
+
+          <article class="border border-borderSubtle bg-surface p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
+              <h3 class="font-serif text-2xl text-textMain">Intégrer · Parcours AII</h3>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">BUT2 · Niveau 1</span>
+            </div>
+            <p class="mt-3 text-sm text-textMuted">Procéder à une installation ou une mise en service en suivant un protocole.</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-textMain/90">Composantes essentielles : gestion de projet, qualité, réglementation ; réseaux industriels (disponibilité/sécurité) ; accompagnement client.</p>
+            <p class="mt-2.5 font-mono text-[11px] text-textMuted">AC : appliquer la procédure d’installation ; exécuter la mise en service en respectant la procédure.</p>
+            <p class="mt-2.5 text-xs text-textMuted"><strong class="text-textMain">Preuves :</strong> magasin vertical WAGO/Modbus, feux tricolores WAGO, robot Zumo, ascenseur, STM32.</p>
+          </article>
+        </div>
+
+        <div class="mt-7 border border-borderSubtle bg-surface p-6 sm:p-8">
+          <h3 class="font-serif text-2xl text-textMain">Auto-évaluation des compétences (lecture du tableau)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-textMuted">
+            Le niveau <strong class="text-textMain">« Acceptable »</strong> (~12/20 sur la fiche) signifie que j’aborde les composantes essentielles et les AC sur mes projets, mais parfois encore isolément, avec des liens action/compétence et une autonomie à consolider.
+          </p>
+          <div class="mt-5 overflow-x-auto">
+            <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-borderSubtle font-mono text-[10px] uppercase tracking-[0.15em] text-textMuted">
+                  <th class="p-3">Compétence</th>
+                  <th class="p-3">Niveau BUT2</th>
+                  <th class="p-3">Auto-évaluation</th>
+                  <th class="p-3">Détail AC / Composantes essentielles</th>
+                  <th class="p-3">Preuves à mobiliser</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderSubtle">
+                <tr>
+                  <td class="p-3 font-medium text-textMain">Concevoir</td>
+                  <td class="p-3 font-mono text-xs text-textMuted">Niveau 2</td>
+                  <td class="p-3"><span class="border border-borderSubtle px-2 py-0.5 font-mono text-xs text-textMain">Acceptable</span></td>
+                  <td class="p-3 text-textMuted">AC1 (analyse fonctionnelle) acquis ; AC2 (dérisquage) et documentation contractuelle à structurer.</td>
+                  <td class="p-3 text-textMuted">Détecteur luminosité SAE S2, magasin vertical, carte multimètre, Zumo, ascenseur</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-textMain">Vérifier</td>
+                  <td class="p-3 font-mono text-xs text-textMuted">Niveau 2</td>
+                  <td class="p-3"><span class="border border-borderSubtle px-2 py-0.5 font-mono text-xs text-textMain">Acceptable</span></td>
+                  <td class="p-3 text-textMuted">AC1 (tests/mesures) en bonne voie ; AC2 (certification) et analyse réglementaire/normative à approfondir.</td>
+                  <td class="p-3 text-textMuted">Détecteur luminosité SAE S2, capteur température SAE S2, carte multimètre, feux WAGO, RS232/RS485, STM32</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-textMain">Maintenir</td>
+                  <td class="p-3 font-mono text-xs text-textMuted">Niveau 1</td>
+                  <td class="p-3"><span class="border border-borderSubtle px-2 py-0.5 font-mono text-xs text-textMain">Acceptable</span></td>
+                  <td class="p-3 text-textMuted">Contrôles et diagnostic de base réalisés ; formalisation préventive/améliorative à renforcer.</td>
+                  <td class="p-3 text-textMuted">Magasin vertical, capteur température SAE S2, liaisons série, contrôles maquettes</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-textMain">Intégrer (AII)</td>
+                  <td class="p-3 font-mono text-xs text-textMuted">Niveau 1</td>
+                  <td class="p-3"><span class="border border-borderSubtle px-2 py-0.5 font-mono text-xs text-textMain">Acceptable</span></td>
+                  <td class="p-3 text-textMuted">Transfert et mise en service sur maquettes acquis ; sécurité réseau et accompagnement client à développer.</td>
+                  <td class="p-3 text-textMuted">Programmation CODESYS, transfert, essais WAGO, STM32</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 font-mono text-[11px] text-textMuted">
+            Échelle de la fiche : Non traité · Insuffisant · À améliorer · Acceptable / Acquis · Maîtrisé · Expert (repères 4 / 8 / 12 / 16 / 20).
+          </p>
+        </div>
+
+        <div class="mt-6 border-l-2 border-accent bg-surface p-6 sm:p-7">
+          <h3 class="font-serif text-2xl text-textMain">Mon recul sur les projets</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-textMuted">
+            En BUT1 puis en BUT2 GEII parcours AII, mes projets m’ont permis de relier l’automatisme, l’électronique, les réseaux et l’informatique embarquée à des contraintes réelles. Je mesure qu’un système fonctionnel ne suffit pas : je dois justifier mes choix, vérifier par des mesures et documenter les limites.
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-textMuted">
+            Mon auto-évaluation globale reste <strong class="text-textMain">« Acceptable »</strong> : je sais mener des tâches encadrées et croiser plusieurs outils, mais je dois gagner en régularité sur la préparation des protocoles de tests, l’analyse des écarts et la rédaction de dossiers complets.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PROJETS -->
+    <section id="projets" class="border-b border-borderSubtle py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-5 border-b border-borderSubtle pb-6 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-textMuted">04 · Travaux sélectionnés</p>
+            <h2 class="mt-2 font-serif text-3xl font-medium text-textMain sm:text-4xl">Projets.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-textMuted">
+              Réalisations en automatisme, électronique, informatique embarquée, réseaux et énergie. Cliquez sur un projet pour afficher le détail, mes apprentissages et mes PDF.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="project-filters" role="group" aria-label="Filtrer les projets">
+            <button data-filter="Tous" class="filter-btn border border-textMain bg-textMain px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-bg transition">Tous</button>
+            <button data-filter="Automatisme" class="filter-btn border border-borderSubtle bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-textMuted transition hover:border-textMain hover:text-textMain">Automatisme</button>
+            <button data-filter="Électronique" class="filter-btn border border-borderSubtle bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-textMuted transition hover:border-textMain hover:text-textMain">Électronique</button>
+            <button data-filter="Embarqué & Info" class="filter-btn border border-borderSubtle bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-textMuted transition hover:border-textMain hover:text-textMain">Embarqué &amp; Info</button>
+            <button data-filter="Réseaux" class="filter-btn border border-borderSubtle bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-textMuted transition hover:border-textMain hover:text-textMain">Réseaux</button>
+            <button data-filter="Énergie" class="filter-btn border border-borderSubtle bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-textMuted transition hover:border-textMain hover:text-textMain">Énergie</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION PARCOURS -->
+    <section id="parcours" class="border-b border-borderSubtle py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-textMuted">05 · Formation</p>
+            <h2 class="mt-2 font-serif text-3xl font-medium text-textMain sm:text-4xl">Parcours.</h2>
+
+            <div class="mt-8 space-y-6 border-l border-borderSubtle pl-6">
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 bg-accent"></span>
+                <p class="font-mono text-xs text-accent">2025 — 2028</p>
+                <h3 class="mt-1 font-serif text-xl text-textMain">BUT Génie Électrique et Informatique Industrielle (GEII)</h3>
+                <p class="text-sm text-textMuted">IUT de Cergy-Pontoise, site de Neuville-sur-Oise</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 h-2 w-2 bg-borderSubtle"></span>
+                <p class="font-mono text-xs text-textMuted">2025</p>
+                <h3 class="mt-1 font-serif text-xl text-textMain">Baccalauréat Général</h3>
+                <p class="text-sm text-textMuted">Maths &amp; Physique-Chimie — Lycée Saint-Exupéry</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 h-2 w-2 bg-borderSubtle"></span>
+                <p class="font-mono text-xs text-textMuted">2022</p>
+                <h3 class="mt-1 font-serif text-xl text-textMain">Diplôme National du Brevet</h3>
+                <p class="text-sm text-textMuted">Mention Très Bien — Collège Jules Ferry</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2 lg:col-span-6">
+            <div class="border border-borderSubtle bg-surface p-6 sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Création vidéo &amp; vulgarisation</p>
+                <span class="font-mono text-[11px] text-textMuted">+10 000 abonnés cumulés</span>
+              </div>
+              <h3 class="mt-2 font-serif text-xl text-textMain">Chaînes multi-plateformes (maths, edits &amp; formats courts)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-textMuted">
+                Gestion de plusieurs chaînes YouTube et réseaux sociaux autour de la pédagogie (explication de maths), du montage et de formats créatifs.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMuted">Premiere Pro</span>
+                <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMuted">After Effects</span>
+                <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMuted">CapCut</span>
+                <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMuted">Alight Motion</span>
+                <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMuted">Canva</span>
+                <span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[11px] text-textMuted">Picsart</span>
+              </div>
+            </div>
+
+            <div class="border border-borderSubtle bg-surface p-6 sm:col-span-2">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Sport &amp; Discipline</p>
+              <h3 class="mt-2 font-serif text-xl text-textMain">Karaté — Ceinture marron</h3>
+              <p class="mt-2 text-sm leading-relaxed text-textMuted">
+                Plus de 5 ans de pratique régulière — persévérance, maîtrise de soi, rigueur et respect.
+              </p>
+            </div>
+
+            <div class="border border-borderSubtle bg-surface p-6">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-textMuted">Langues</p>
+              <ul class="mt-4 divide-y divide-borderSubtle text-sm">
+                <li class="flex items-center justify-between py-2">
+                  <span>Français</span>
+                  <span class="font-mono text-xs text-textMuted">Maternel</span>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                  <span>Hindi / Ourdou</span>
+                  <span class="font-mono text-xs text-textMuted">Courant</span>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                  <span>Anglais</span>
+                  <span class="font-mono text-xs text-textMuted">Intermédiaire</span>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                  <span>Espagnol</span>
+                  <span class="font-mono text-xs text-textMuted">Notions</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="border border-borderSubtle bg-surface p-6">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-textMuted">Savoir-être</p>
+              <ul class="mt-4 space-y-2.5 text-sm text-textMain">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 bg-accent"></span>
+                  <span>Rigueur et méthode</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 bg-accent"></span>
+                  <span>Esprit d'analyse et diagnostic</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 bg-accent"></span>
+                  <span>Autonomie &amp; pédagogie</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 bg-accent"></span>
+                  <span>Travail en équipe</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="border border-borderSubtle bg-surface p-8 sm:p-12">
+          <div class="grid items-center gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-textMuted">Contact</p>
+              <h2 class="mt-2 font-serif text-3xl font-medium text-textMain sm:text-4xl">
+                Échangeons autour d'un stage ou d'un projet.
+              </h2>
+              <p class="mt-3 max-w-xl text-sm leading-relaxed text-textMuted">
+                Disponible pour un stage technique de 10 semaines à partir du 05/04/2027 en automatisme, électronique, informatique embarquée ou réseaux industriels.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 lg:col-span-5">
+              <a href="mailto:rishane.m@gmail.com" class="flex items-center justify-between border border-textMain bg-textMain px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-bg transition hover:bg-transparent hover:text-textMain">
+                <span>rishane.m@gmail.com</span>
+                <span>↗</span>
+              </a>
+
+              <a href="tel:0609541356" class="flex items-center justify-between border border-borderSubtle bg-bg px-5 py-3.5 font-mono text-xs text-textMain transition hover:border-textMain">
+                <span>06 09 54 13 56</span>
+                <span class="text-textMuted">TEL</span>
+              </a>
+
+              <div class="border border-borderSubtle bg-bg px-5 py-2.5 text-center font-mono text-[11px] text-textMuted">
+                Mantes-la-Jolie (78200)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-borderSubtle bg-bg py-8">
+    <div class="mx-auto max-w-6xl px-4 text-center font-mono text-[11px] text-textMuted sm:px-6 lg:px-8">
+      © 2026 Rishane MOHAMED — Portfolio BUT GEII.
+    </div>
+  </footer>
+
+  <!-- MODALE DÉTAILLÉE PROJET -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-animate relative max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-borderSubtle bg-surface p-6 sm:p-8">
+      <button id="close-modal-btn" type="button" class="absolute right-4 top-4 border border-borderSubtle bg-bg px-2.5 py-1.5 font-mono text-xs text-textMuted transition hover:border-textMain hover:text-textMain" aria-label="Fermer la fenêtre">
+        ESC
+      </button>
+
+      <div class="mb-5 overflow-hidden border border-borderSubtle bg-bg">
+        <img id="modal-image" src="" alt="" class="h-52 w-full object-cover sm:h-64" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
+        <span id="modal-domain" class="text-accent"></span>
+        <span id="modal-year" class="text-textMuted"></span>
+      </div>
+
+      <h3 id="modal-title" class="mt-2 font-serif text-3xl text-textMain"></h3>
+      <div id="modal-geii" class="mt-3.5 flex flex-wrap gap-2"></div>
+
+      <div class="mt-5 space-y-3.5">
+        <div class="border border-borderSubtle bg-bg p-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-textMuted">Présentation du projet</p>
+          <p id="modal-description" class="mt-1.5 text-sm leading-relaxed text-textMain/95"></p>
+        </div>
+
+        <div class="border border-borderSubtle bg-bg p-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Ce que j'ai appris &amp; lien aux compétences</p>
+          <p id="modal-learnings" class="mt-1.5 text-sm leading-relaxed text-textMuted"></p>
+        </div>
+
+        <div class="border border-borderSubtle bg-bg p-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-textMuted">Pourquoi j’ai choisi ce projet &amp; mes choix techniques</p>
+          <p id="modal-why" class="mt-1.5 text-sm leading-relaxed text-textMuted"></p>
+          <p id="modal-choices" class="mt-3 text-sm leading-relaxed text-textMuted"></p>
+        </div>
+        <div class="border border-borderSubtle bg-bg p-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Lien avec les composantes essentielles</p>
+          <p id="modal-components" class="mt-1.5 text-sm leading-relaxed text-textMuted"></p>
+        </div>
+
+        <div class="grid gap-3.5 sm:grid-cols-2">
+          <div class="border border-borderSubtle bg-bg p-4">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-textMuted">Preuves &amp; livrables</p>
+            <p id="modal-proofs" class="mt-1.5 text-xs leading-relaxed text-textMuted"></p>
+          </div>
+          <div class="border border-borderSubtle bg-bg p-4">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-textMuted">Limites &amp; pistes d'amélioration</p>
+            <p id="modal-limits" class="mt-1.5 text-xs leading-relaxed text-textMuted"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-documents" class="mt-5 flex flex-wrap gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    function createPlaceholderSVG(label) {
+      const safeLabel = label
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/'/g, '&#39;')
+        .replace(/"/g, '&quot;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <rect width="800" height="450" fill="#111113"/>
+          <rect x="20" y="20" width="760" height="410" fill="none" stroke="#26262B" stroke-width="1.5"/>
+          <rect x="394" y="182" width="12" height="12" fill="#C83E3B"/>
+          <text x="400" y="242" font-family="Newsreader, Georgia, serif" font-size="22" fill="#F2F0EC" text-anchor="middle">${safeLabel}</text>
+          <text x="400" y="274" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#9A9893" text-anchor="middle">IMAGE À AJOUTER DANS /IMAGES</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg).replace(/'/g, '%27');
+    }
+
+    const projects = [
+      {
+        id: 'feu-tricolore',
+        title: "Gestion de feux tricolores sur automate WAGO",
+        image: "images/feux-tricolores-wago/image.jpg",
+        documents: [{ label: "Compte rendu", path: "images/feux-tricolores-wago/compte-rendu.pdf" }],
+        domain: "Automatisme",
+        year: "2025-2026",
+        geii: ["Concevoir", "Vérifier", "Intégrer (AII)"],
+        description: "Programmation d'un carrefour complet avec passages piétons sur automate WAGO 750-8000 via Codesys (ST, Ladder, FBD). Cycle sécurisé en 6 états, mémorisation et réduction du temps d'attente piéton, tests en simulation puis transfert sur maquette réelle.",
+        learnings: "J'ai compris l'intérêt de combiner ST, Ladder et FBD selon la lisibilité, et j'ai observé l'écart entre simulation et maquette réelle lors du transfert.",
+        proofs: "Programme CODESYS multi-langages, chronogramme des 6 états, compte rendu d'essais.",
+        limits: "Je dois progresser en Vérifier pour rédiger des protocoles de réception couvrant davantage les défauts capteurs."
+      },
+      {
+        id: 'capteur-temperature-sae-s2',
+        title: "Carte capteur de température (SAE S2 — Test & validation)",
+        image: "images/capteur-temperature-sae-s2/image.jpg",
+        documents: [{ label: "Compte rendu", path: "images/capteur-temperature-sae-s2/compte-rendu.pdf" }],
+        domain: "Électronique",
+        year: "2026",
+        geii: ["Vérifier", "Maintenir"],
+        description: "Protocole de test et de validation d'une carte capteur de température (BUT1 - SAE S2) : inspection visuelle, soudures, continuité, mesures de résistances, absence de court-circuit, alimentation 3,3 V, vérification de Vcom (555 mV) et Vd1 (580 mV) sur MCP6022, puis calibration à 20 °C (Vcom = 1,18 V pour Vs = 2 V).",
+        learnings: "J'ai développé ma rigueur en Vérifier et Maintenir en menant une démarche structurée (structure puis fonctionnel) qui m'a permis d'identifier et corriger un défaut de soudure sur R1 avant de valider la calibration.",
+        proofs: "Rapport de test et de validation (13 pages), relevés de résistances, mesures multimètre/oscilloscope/GBF.",
+        limits: "Je dois encore approfondir l'analyse des incertitudes de mesure et harmoniser les notations entre tests simulés sous Proteus et mesures réelles."
+      },
+      {
+        id: 'multimetre',
+        title: "Carte interface pour multimètre",
+        image: "images/carte-interface-multimetre/image.jpg",
+        documents: [
+          { label: "Dossier de fabrication", path: "images/carte-interface-multimetre/dossier-fabrication.pdf" },
+          { label: "Dossier de tests", path: "images/carte-interface-multimetre/tests.pdf" }
+        ],
+        domain: "Électronique",
+        year: "2025-2026",
+        geii: ["Concevoir", "Vérifier"],
+        description: "Conception d'une carte électronique de mesure (voltmètre, ohmmètre, pilotage logique, traceur XY). Schéma électrique, routage du typon et 3D sous Proteus, soudure et tests visuels, de précision et fonctionnels sur maquette réelle.",
+        learnings: "J'ai appris à dérisquer un montage dès le routage (masses, découplage, encombrement) et à comparer mesures théoriques et relevés pour certifier les calibres.",
+        proofs: "Schéma/typon/3D Proteus, carte soudée, dossier de fabrication et dossier de tests.",
+        limits: "Je dois renforcer en Vérifier l'analyse des incertitudes de mesure et la prise en compte des normes de sécurité."
+      },
+      {
+        id: 'rs232-rs485',
+        title: "Communication série RS232C et RS485",
+        image: "images/communication-rs232c-rs485/image.jpg",
+        documents: [{ label: "Compte rendu", path: "images/communication-rs232c-rs485/compte-rendu.pdf" }],
+        domain: "Réseaux",
+        year: "2026",
+        geii: ["Vérifier", "Maintenir"],
+        description: "Étude de la transmission de données entre plusieurs postes informatiques. Configuration sous RealTerm, observation et décodage de trames à l'oscilloscope (TxV24/TxTTL), câblage RS485 en modes 4 fils et 2 fils, réglage des DIP switchs et mesure de l'influence des résistances de terminaison (120 Ω).",
+        learnings: "Visualiser physiquement l'intégrité du signal (réflexions, niveaux TTL/V24) m'a aidé à relier une mesure oscilloscope à un diagnostic réseau fiable.",
+        proofs: "Captures oscilloscope, configurations RealTerm, relevés avec/sans terminaisons 120 Ω.",
+        limits: "Je souhaite tester des longueurs de bus plus importantes et formaliser en Maintenir une fiche de dépannage type."
+      },
+      {
+        id: 'magasin-vertical',
+        title: "Mise à niveau d'un magasin vertical automatisé",
+        image: "images/magasin-vertical/image.jpg",
+        documents: [],
+        domain: "Automatisme",
+        year: "2026",
+        geii: ["Concevoir", "Vérifier", "Maintenir", "Intégrer (AII)"],
+        description: "Modernisation d'un système de stockage vertical en remplaçant l'ancien automate TSX 3721 par un WAGO PFC200 750-8214. Mise à jour des schémas électriques sous WinRelais (sécurité porte fermée), vérifications hors/sous tension, programmation modulaire sous CODESYS, GEMMA, IHM tactile et lecteur de QR code sur Raspberry Pi (Modbus TCP).",
+        learnings: "J'ai appris à croiser les 4 compétences BUT2 : analyser le besoin de modernisation (Concevoir), valider les sécurités avant mise sous tension (Vérifier), repérer l'obsolescence matérielle (Maintenir) et intégrer un échange Modbus TCP (Intégrer AII).",
+        proofs: "Schémas WinRelais mis à jour, structure GEMMA/CODESYS, tests E/S et échange Modbus TCP.",
+        limits: "Je dois encore mieux formaliser l'aspect chiffrage/coût en Concevoir et constituer un dossier de synthèse complet pour ce projet."
+      },
+      {
+        id: 'robot-zumo',
+        title: "Robot mobile Zumo",
+        image: "images/robot-mobile-zumo/image.jpg",
+        documents: [],
+        domain: "Énergie",
+        year: "2026",
+        geii: ["Concevoir", "Intégrer (AII)"],
+        description: "Commande en tension d'un robot à deux moteurs à courant continu piloté par une carte Arduino Uno. Câblage et étude du double pont en H DRV8835, génération de signaux PWM avec la bibliothèque TimerOne (15 kHz) pour contrôler la vitesse et les trajectoires.",
+        learnings: "J'ai appris à choisir une fréquence PWM (15 kHz) hors bande audible et à valider le comportement dynamique des moteurs sur trajectoire.",
+        proofs: "Câblage DRV8835, code Arduino/TimerOne, essais de pilotage.",
+        limits: "Je dois progresser sur l'asservissement (encodeurs) et la traçabilité écrite de mes essais."
+      },
+      {
+        id: 'ascenseur',
+        title: "Gestion d'un ascenseur sur maquette",
+        image: "images/ascenseur-maquette/image.jpg",
+        documents: [{ label: "Compte rendu", path: "images/ascenseur-maquette/compte-rendu.pdf" }],
+        domain: "Automatisme",
+        year: "2025-2026",
+        geii: ["Concevoir", "Intégrer (AII)"],
+        description: "Analyse fonctionnelle et modélisation GRAFCET des déplacements d'un ascenseur. Programmation en langage FBD et validation sur maquette physique.",
+        learnings: "J'ai structuré mes étapes et transitions en GRAFCET pour éviter les conflits d'appel et sécuriser la mise en service sur maquette.",
+        proofs: "GRAFCET, programme FBD, compte rendu de validation.",
+        limits: "Je dois intégrer davantage en Maintenir et Concevoir les scénarios de maintenance préventive et de reprise sur coupure."
+      },
+      {
+        id: 'stm32',
+        title: "Acquisition de température sur STM32",
+        image: "images/acquisition-temperature-stm32/image.jpg",
+        documents: [{ label: "Compte rendu", path: "images/acquisition-temperature-stm32/compte-rendu.pdf" }],
+        domain: "Embarqué & Info",
+        year: "2025-2026",
+        geii: ["Intégrer (AII)", "Vérifier"],
+        description: "Lecture et traitement des données d'un capteur de température en langage C sur carte STM32F446RE (I2C). Transmission et affichage des mesures en temps réel sur terminal série via UART.",
+        learnings: "J'ai acquis les bases du dialogue I2C bas niveau et de la vérification des trames UART face aux dérives thermiques.",
+        proofs: "Code C STM32, captures terminal UART, compte rendu de mesures.",
+        limits: "Je dois renforcer en Embarqué & Vérifier la gestion d'erreurs bus (timeout/NACK) et l'étalonnage multi-points."
+      },
+      {
+        id: 'bibliotheque-c',
+        title: "Bibliothèque musicale en langage C",
+        image: "images/bibliotheque-musicale-c/image.jpg",
+        documents: [{ label: "Compte rendu", path: "images/bibliotheque-musicale-c/compte-rendu.pdf" }],
+        domain: "Embarqué & Info",
+        year: "2025-2026",
+        geii: ["Concevoir", "Vérifier"],
+        description: "Application console développée sous Eclipse pour gérer des fichiers musicaux à l'aide de listes chaînées et d'allocation mémoire dynamique, avec tests fonctionnels et débogage.",
+        learnings: "J'ai gagné en rigueur sur la gestion des pointeurs, la libération mémoire et la validation des cas limites (liste vide, suppression, recherche).",
+        proofs: "Sources C sous Eclipse, jeux de tests fonctionnels, compte rendu.",
+        limits: "Je dois encore développer la persistance sur fichier et l'automatisation de mes tests unitaires."
+      },
+      {
+        id: 'detecteur-luminosite-sae-s2',
+        title: "Détecteur de luminosité (SAE S2 — Dossier de fabrication)",
+        image: "images/detecteur-luminosite-sae-s2/image.jpg",
+        documents: [{ label: "Dossier de fabrication", path: "images/detecteur-luminosite-sae-s2/dossier-fabrication.pdf" }],
+        domain: "Électronique",
+        year: "2026",
+        geii: ["Concevoir", "Vérifier"],
+        description: "Conception d'un capteur d'éclairement (0 à 4000 lux, alimentation 3,3 V) autour d'une photodiode SFH 229, d'un AOP MCP6022 (suiveur + filtre passe-bas 2e ordre à 10 Hz pour filtrer le bruit à 100 Hz), routage du typon et vue 3D (angles ~40°, pastilles 90-30 et STD-DIL) et nomenclature chiffrée (7,906 €).",
+        learnings: "J'ai consolidé ma démarche en Concevoir et Vérifier en reliant analyse fonctionnelle (FT1 à FT6), calculs de dimensionnement (R1, R2, filtre 2e ordre), simulation de filtrage et optimisation du coût de fabrication.",
+        proofs: "Dossier de fabrication (13 pages), schéma Proteus, simulation de filtrage, typon/Gerber, vues 3D et nomenclature.",
+        limits: "Je dois encore ajouter les mesures expérimentales finales sur carte fabriquée et documenter l'intégration logicielle C++ sur microcontrôleur."
+      }
+    ];
+
+    const projectInsights = {"feu-tricolore": ["J’ai choisi ce projet parce qu’il me permet de montrer comment je transforme un fonctionnement attendu en programme d’automate, puis comment je vérifie le cycle sur simulation et sur maquette.", "J’ai utilisé Codesys avec ST, Ladder et FBD, organisé le cycle en six états et pris en compte les passages piétons. Le choix de plusieurs langages m’a aidé à rendre le programme plus lisible.", "Concevoir : partir du besoin et organiser le cycle. Vérifier : comparer simulation et maquette et observer le fonctionnement. Intégrer : transférer le programme et faire les essais sur l’installation. Je reste à un niveau acceptable : je dois encore élargir mes tests aux défauts possibles."], "capteur-temperature-sae-s2": ["J’ai retenu cette carte car elle montre une démarche de vérification méthodique et un exemple concret de diagnostic et de correction.", "J’ai commencé par les contrôles visuels et électriques, puis j’ai vérifié l’alimentation et les tensions attendues avant la calibration. La reprise de soudure sur R1 m’a permis de corriger un défaut avant de poursuivre les essais.", "Vérifier : suivre une suite de contrôles, relever des mesures et comparer aux valeurs attendues. Maintenir : identifier un défaut, intervenir et contrôler à nouveau. Mon niveau reste acceptable ; je dois mieux formaliser les incertitudes et les actions préventives."], "multimetre": ["Ce projet me permet de présenter plusieurs étapes de conception d’une carte et de montrer que je ne me limite pas au schéma : je prends aussi en compte sa fabrication et ses tests.", "J’ai réalisé le schéma et le routage sous Proteus, préparé la vue 3D et participé à la fabrication et aux essais. J’ai pris en compte le placement des composants, les pistes et les points à vérifier lors des tests.", "Concevoir : traduire les fonctions attendues en schéma et en carte. Vérifier : réaliser des contrôles visuels, fonctionnels et de précision. Je suis au niveau 2 visé mais en auto-évaluation acceptable ; je dois renforcer l’analyse des erreurs de mesure et les aspects normatifs."], "rs232-rs485": ["J’ai choisi ce travail parce qu’il montre comment je peux observer une communication, comparer les signaux et m’appuyer sur des mesures pour comprendre un problème.", "J’ai configuré RealTerm, étudié les trames à l’oscilloscope et comparé les montages RS485 en 2 et 4 fils, notamment avec ou sans résistances de terminaison de 120 Ω.", "Vérifier : choisir des observations et mesures pour contrôler la transmission. Maintenir : utiliser les symptômes observés pour orienter un diagnostic. Je dois encore tester des bus plus longs et rédiger une procédure de dépannage plus complète."], "magasin-vertical": ["Ce projet est important dans mon portfolio car il réunit plusieurs aspects d’un système industriel : besoin, automatisme, sécurité, matériel et communication.", "J’ai participé à la modernisation avec un automate WAGO, à la mise à jour des schémas, à la programmation CODESYS et à l’intégration de l’échange Modbus TCP avec l’IHM et le lecteur QR. Les vérifications de sécurité et des entrées/sorties sont des étapes importantes avant la mise en service.", "Concevoir : comprendre le besoin de modernisation et organiser la solution. Vérifier : contrôler les E/S et les conditions de sécurité. Maintenir : repérer l’ancien matériel et les besoins de mise à niveau. Intégrer : transférer et tester les éléments communiquant ensemble. Je dois encore mieux documenter les coûts, les procédures et les résultats de réception."], "robot-zumo": ["J’ai sélectionné le robot pour illustrer l’intégration d’une commande électronique et d’un programme dans un système mobile réel.", "J’ai utilisé une carte Arduino, un double pont en H DRV8835 et une commande PWM avec TimerOne. J’ai observé le comportement des moteurs et ajusté la commande pour obtenir le déplacement attendu.", "Concevoir : choisir une solution de commande adaptée aux moteurs. Intégrer : assembler le câblage et le programme puis vérifier le comportement global. Je dois poursuivre avec les encodeurs et un asservissement plus précis."], "ascenseur": ["Ce projet illustre ma capacité à décrire le fonctionnement attendu d’un système automatisé et à le traduire en étapes de commande.", "J’ai utilisé l’analyse fonctionnelle, le GRAFCET et le langage FBD, puis vérifié le programme sur la maquette. La structure en étapes et transitions m’a aidé à gérer les appels et les déplacements.", "Concevoir : formaliser le besoin et la séquence. Intégrer : programmer puis tester sur maquette. Je dois approfondir les scénarios de défaut, de reprise après coupure et de maintenance."], "stm32": ["J’ai choisi ce projet pour montrer les bases de l’intégration d’un capteur, d’un microcontrôleur et d’une liaison de communication.", "J’ai programmé en C sur STM32F446RE la lecture du capteur par I2C, puis l’envoi des données par UART pour les afficher sur un terminal. J’ai contrôlé les valeurs et les échanges pendant les essais.", "Intégrer : faire fonctionner ensemble le capteur, le microcontrôleur et le terminal. Vérifier : observer les mesures et les trames transmises. Je dois améliorer la gestion des erreurs de communication et l’étalonnage."], "bibliotheque-c": ["Ce projet me permet de montrer ma démarche de conception logicielle et ma façon de vérifier le comportement d’un programme avec plusieurs cas.", "J’ai développé une application en C avec des listes chaînées et de l’allocation dynamique. J’ai testé les opérations de recherche et de suppression, y compris les cas particuliers comme une liste vide.", "Concevoir : structurer les données et les fonctions selon le besoin. Vérifier : exécuter des tests et corriger les erreurs détectées. Je dois ajouter la sauvegarde dans des fichiers et automatiser davantage les tests."], "detecteur-luminosite-sae-s2": ["J’ai retenu ce projet car il présente une démarche de conception complète, du besoin et du dimensionnement jusqu’au dossier de fabrication.", "J’ai travaillé sur l’analyse fonctionnelle, le choix des composants, les calculs de résistances et le filtre, puis la simulation et le routage sous Proteus. J’ai aussi pris en compte le coût et les contraintes de fabrication.", "Concevoir : proposer et justifier une solution à partir du besoin. Vérifier : utiliser calculs et simulation pour contrôler le comportement prévu. Je dois compléter ces preuves par des mesures sur la carte fabriquée et mieux documenter la validation finale."]};
+
+    const gridEl = document.getElementById('projects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'Tous') {
+      const filtered = filter === 'Tous'
+        ? projects
+        : projects.filter(p => p.domain === filter);
+
+      gridEl.innerHTML = filtered.map((p, idx) => {
+        const placeholder = createPlaceholderSVG(p.title);
+        const geiiBadges = p.geii.map(c =>
+          `<span class="border border-borderSubtle px-2 py-0.5 font-mono text-[10px] text-textMuted">${c}</span>`
+        ).join('');
+
+        return `
+          <article class="project-card flex h-full cursor-pointer flex-col border border-borderSubtle bg-surface" data-project-id="${p.id}">
+            <div class="relative h-44 overflow-hidden border-b border-borderSubtle bg-bg">
+              <img
+                src="${p.image}"
+                alt="${p.title}"
+                class="h-full w-full object-cover transition duration-300 hover:scale-105"
+                onerror="this.onerror=null;this.src='${placeholder}';"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-accent">${String(idx + 1).padStart(2, '0')} / ${p.domain}</span>
+                <span class="text-textMuted">${p.year}</span>
+              </div>
+
+              <h3 class="mt-2 font-serif text-xl text-textMain">${p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-textMuted">${p.description}</p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${geiiBadges}
+              </div>
+
+              <div class="mt-auto border-t border-borderSubtle pt-4">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-textMain">
+                  Voir le détail <span class="text-accent">↗</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-project-id]').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-project-id');
+          const project = projects.find(item => item.id === id);
+          if (project) openModal(project);
+        });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn border border-borderSubtle bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-textMuted transition hover:border-textMain hover:text-textMain';
+        });
+        btn.className = 'filter-btn border border-textMain bg-textMain px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-bg transition';
+
+        renderProjects(filter);
+      });
+    });
+
+    const modal = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openModal(project) {
+      const placeholder = createPlaceholderSVG(project.title);
+      const modalImg = document.getElementById('modal-image');
+      modalImg.src = project.image;
+      modalImg.alt = project.title;
+      modalImg.onerror = () => { modalImg.src = placeholder; };
+
+      document.getElementById('modal-domain').textContent = project.domain;
+      document.getElementById('modal-year').textContent = project.year;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-description').textContent = project.description;
+      document.getElementById('modal-learnings').textContent = project.learnings;
+      document.getElementById('modal-proofs').textContent = project.proofs;
+      document.getElementById('modal-limits').textContent = project.limits;
+      const insight = projectInsights[project.id] || ["", "", ""];
+      document.getElementById('modal-why').textContent = insight[0];
+      document.getElementById('modal-choices').textContent = insight[1];
+      document.getElementById('modal-components').textContent = insight[2];
+      document.getElementById('modal-documents').innerHTML = project.documents.length
+        ? project.documents.map(doc =>
+            `<a href="${doc.path}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-textMain bg-textMain px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-bg transition hover:bg-transparent hover:text-textMain">${doc.label} PDF ↗</a>` +
+            `<a href="${doc.path}" download class="inline-flex items-center gap-2 border border-borderSubtle bg-bg px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-textMain transition hover:border-textMain">Télécharger : ${doc.label} ↓</a>`
+          ).join('')
+        : `<span class="self-center font-mono text-xs text-textMuted">Aucun document PDF joint pour ce projet.</span>`;
+
+      document.getElementById('modal-geii').innerHTML = project.geii.map(c =>
+        `<span class="border border-borderSubtle px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-textMuted">${c}</span>`
+      ).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    renderProjects('Tous');
+  </script>
+</body>
+</html>
